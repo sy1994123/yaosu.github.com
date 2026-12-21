@@ -1,0 +1,85 @@
+main {
+  max-width: 800px;
+  margin: auto;
+  padding-bottom: 60px;
+}
+
+.home-block, .group heading {
+  display: block;
+  padding: 20px;
+}
+
+.home-block heading { display: block; }
+.home-block p { line-height: 1.36; }
+.home-block .service-heading { margin-top: 24px; }
+.home-block .one { height: auto; width: 100%; }
+.home-block img { max-width: 100%; display: block; }
+
+.newsline {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  margin: 14px 0;
+  align-items: baseline;
+}
+
+.newsline time { font-variant-numeric: tabular-nums; }
+.newsline a { color: inherit; }
+.newsline a:hover, .newsline a:focus-visible {
+  color: #1772d0;
+  text-decoration: underline;
+}
+
+.papers {
+  width: 100%;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.papers td { box-sizing: border-box; overflow-wrap: anywhere; }
+.papers strong { white-space: nowrap; }
+.papers .one { width: 180px; min-height: 160px; height: auto; }
+.papers img {
+  max-width: 100%;
+  max-height: 160px;
+  object-fit: contain;
+  object-position: top left;
+  display: block;
+}
+
+@media (max-width: 805px) {
+  .papers td:first-child { width: 30% !important; }
+  .papers td:nth-child(2) { width: 70% !important; }
+  .papers .one { width: 100%; min-height: 125px; }
+}
+
+@media (max-width: 615px) {
+  .home-block { padding: 20px 9px; }
+  .newsline { grid-template-columns: 86px minmax(0, 1fr); }
+  .home-block .newsline { line-height: 1.45; }
+  .bio tr { display: flex; flex-direction: column-reverse; align-items: center; }
+  .bio td { width: 100% !important; box-sizing: border-box; padding: 0 9px !important; }
+  .bio td:last-child { width: 110px !important; margin-top: 20px; }
+  .bio td:first-child p:first-child { margin-top: 4px; }
+  .bio p { line-height: 1.45; }
+  .bio p a { line-height: 1.6; }
+  .bio p[style] a { white-space: nowrap; }
+  .bio p[style] { text-wrap: balance; }
+  .group heading { padding: 20px 9px 10px; }
+  .papers td:first-child {
+    width: 31% !important;
+    padding: 17px 4px 17px 9px !important;
+    vertical-align: top !important;
+  }
+  .papers td:nth-child(2) {
+    width: 69% !important;
+    padding: 16px 8px 16px 10px !important;
+    line-height: 1.4;
+  }
+  .papers .one { min-height: 0; }
+  .papers td a { line-height: 1.75; }
+}
+
+@media print {
+  .entry { break-inside: avoid; }
+  heading { break-after: avoid; }
+}
